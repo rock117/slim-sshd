@@ -1,0 +1,26 @@
+[package]
+name = "slim-sshd"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Lightweight standalone SSH server — one command, independent of the system sshd."
+license = "MIT"
+repository = "https://github.com/example/slim-sshd"
+
+[dependencies]
+russh = "0.62"
+portable-pty = "0.9"
+tokio = { version = "1", features = ["full"] }
+clap = { version = "4", features = ["derive", "env"] }
+ssh-key = { version = "0.7.0-rc.11", features = ["ed25519", "rand_core", "getrandom"] }
+anyhow = "1"
+thiserror = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+whoami = "1"
+bytes = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
